@@ -70,7 +70,7 @@ Definition". It adds:
 * Tweaks → Game mode: on/off, Num Lock sync, F1 key, remap bypass, F1 light colour and brightness
 * Custom keycodes `PP_TD`, `AltGr SE`, `LED Zone`, `TH 1-4` and `Game` in the Custom tab
 
-`via/drop_ctrl_v1_isycat.layout.json` is your April 2025 layout with Pause and Right Alt switched to
+`via/drop_ctrl_v1_isycat.layout.json` is the April 2025 layout with Pause and Right Alt switched to
 the new keys. Load that one rather than the old export, or Pause and Right Alt go back to plain keys.
 
 `layers.h` is generated from `tools/drop_ctrl.layout.json` with `tools/gen_layers.py`.
