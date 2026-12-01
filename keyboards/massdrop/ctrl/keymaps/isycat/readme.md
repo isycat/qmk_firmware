@@ -10,6 +10,7 @@ last QMK release that still supports this board.
 | Input | Output |
 |---|---|
 | Ctrl + PgUp / PgDn (any other mods) | Ctrl + Home / End |
+| Home / End (any mods except Ctrl) | Ctrl + Home / End |
 | Ctrl + Left / Right | Home / End |
 | Ctrl + Shift + Left / Right | Shift + Home / End |
 | Alt + Left / Right | Ctrl + Left / Right (word jump) |
