@@ -103,6 +103,7 @@ definition = {
         {"label": "Tweaks", "content": [
             {"label": "Navigation", "content": [
                 toggle("Ctrl + PgUp/PgDn = Ctrl + Home/End", "id_isycat_nav_pgupdn", 5),
+                toggle("Home/End = Ctrl + Home/End (start/end of document)", "id_isycat_nav_homeend", 68),
                 toggle("Ctrl + [Shift] + Left/Right = [Shift] + Home/End", "id_isycat_nav_ctrl_arrows", 8),
                 toggle("Alt + [Shift] + Left/Right = word jump (Ctrl + [Shift] + Left/Right)", "id_isycat_nav_alt_arrows", 9),
                 toggle("Ctrl + Alt + Left/Right = previous/next tab", "id_isycat_nav_tab_arrows", 10),

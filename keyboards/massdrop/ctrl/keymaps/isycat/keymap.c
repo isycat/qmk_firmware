@@ -75,7 +75,7 @@ typedef struct __attribute__((packed)) {
     uint8_t  game_hue;          // game mode F1 LED colour
     uint8_t  game_sat;
     uint8_t  game_val;          // game mode F1 LED brightness
-    uint8_t  ext_ver;           // 1 once the fields above have defaults
+    uint8_t  ext_ver;           // CFG_EXT_VER once newer settings have their defaults
     uint8_t  future[33];        // headroom so later settings don't move VIA's data
 } user_config_t;
 
@@ -88,12 +88,15 @@ _Static_assert(EECONFIG_SIZE + 4 + DYNAMIC_KEYMAP_LAYER_COUNT * MATRIX_ROWS * MA
 
 enum ug_mode { UG_FOLLOW = 0, UG_SOLID, UG_BREATHE, UG_RAINBOW, UG_OFF, UG_COUNT };
 
+#define CFG_EXT_VER 2 // bump when a new setting needs a default on existing keyboards
+
 enum nav_flag {
     NAV_PGUPDN    = 1 << 0, // Ctrl+PgUp/PgDn -> Ctrl+Home/End
     NAV_CTRL_ARR  = 1 << 1, // Ctrl+[Shift]+Left/Right -> [Shift]+Home/End
     NAV_ALT_ARR   = 1 << 2, // Alt+[Shift]+Left/Right -> Ctrl+[Shift]+Left/Right
     NAV_TAB_ARR   = 1 << 3, // Ctrl+Alt+Left/Right -> Ctrl+[Shift]+Tab
-    NAV_ALL       = NAV_PGUPDN | NAV_CTRL_ARR | NAV_ALT_ARR | NAV_TAB_ARR,
+    NAV_HOMEEND   = 1 << 4, // Home/End -> Ctrl+Home/End (other modifiers pass through)
+    NAV_ALL       = NAV_PGUPDN | NAV_CTRL_ARR | NAV_ALT_ARR | NAV_TAB_ARR | NAV_HOMEEND,
 };
 
 enum swe_flag {
@@ -138,7 +141,7 @@ static void cfg_defaults(void) {
         .game_hue   = 85,
         .game_sat   = 255,
         .game_val   = 255,
-        .ext_ver    = 1,
+        .ext_ver    = CFG_EXT_VER,
     };
 }
 
@@ -514,6 +517,13 @@ static bool nav_lookup(uint16_t keycode, uint8_t mods, uint16_t *out, uint8_t *r
             if (!ctrl || !(cfg.nav_flags & NAV_PGUPDN)) return false;
             *out = keycode == KC_PGUP ? KC_HOME : KC_END;
             return true;
+        case KC_HOME:
+        case KC_END:
+            // Home/End -> Ctrl+Home/End, same as Ctrl+PgUp/PgDn
+            if (ctrl || !(cfg.nav_flags & NAV_HOMEEND)) return false;
+            *out = keycode;
+            *add = MOD_BIT(KC_LCTL);
+            return true;
         case KC_LEFT:
         case KC_RGHT:
             if (gui) return false;
@@ -809,7 +819,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
     // --- Navigation remaps -----------------------------------------------
     if (!is_basic_mod(keycode)) {
-        bool is_trigger = keycode == KC_PGUP || keycode == KC_PGDN || keycode == KC_LEFT || keycode == KC_RGHT;
+        bool is_trigger = keycode == KC_PGUP || keycode == KC_PGDN || keycode == KC_LEFT || keycode == KC_RGHT || keycode == KC_HOME || keycode == KC_END;
         if (pressed && !is_trigger) nav_restore();
         if (is_trigger && !nav_process(keycode, record)) return false;
     }
@@ -877,11 +887,14 @@ void keyboard_post_init_user(void) {
     if (!eeconfig_is_user_datablock_valid() || cfg.magic != USER_CONFIG_MAGIC) {
         eeconfig_init_user();
     }
-    if (cfg.ext_ver != 1) { // v9 saved these bytes as zero
-        cfg.game_hue = 85;
-        cfg.game_sat = 255;
-        cfg.game_val = 255;
-        cfg.ext_ver  = 1;
+    if (cfg.ext_ver < CFG_EXT_VER) {
+        if (cfg.ext_ver < 1) { // v9 saved these bytes as zero
+            cfg.game_hue = 85;
+            cfg.game_sat = 255;
+            cfg.game_val = 255;
+        }
+        if (cfg.ext_ver < 2) cfg.nav_flags |= NAV_HOMEEND; // new in v11
+        cfg.ext_ver = CFG_EXT_VER;
         cfg_save();
     }
     zone_apply();
@@ -927,6 +940,7 @@ enum via_isycat_value {
 #define id_game_numlock 65
 #define id_game_color 66
 #define id_game_brightness 67
+#define id_nav_homeend 68
 
 enum paint_tool { TOOL_NONE = 0, TOOL_CLEAR_ALL, TOOL_FILL_ALL };
 
@@ -952,6 +966,7 @@ static void isycat_get(uint8_t id, uint8_t *v) {
         case id_nav_ctrl_arrows: v[0] = flag_get(cfg.nav_flags, NAV_CTRL_ARR); break;
         case id_nav_alt_arrows: v[0] = flag_get(cfg.nav_flags, NAV_ALT_ARR); break;
         case id_nav_tab_arrows: v[0] = flag_get(cfg.nav_flags, NAV_TAB_ARR); break;
+        case id_nav_homeend: v[0] = flag_get(cfg.nav_flags, NAV_HOMEEND); break;
         case id_swe_enabled: v[0] = flag_get(cfg.swe_flags, SWE_ON); break;
         case id_swe_plain_ralt: v[0] = flag_get(cfg.swe_flags, SWE_PLAIN_RALT); break;
         case id_swe_alt_keys: v[0] = flag_get(cfg.swe_flags, SWE_ALT_KEYS); break;
@@ -1009,6 +1024,7 @@ static void isycat_set(uint8_t id, uint8_t *v) {
         case id_nav_ctrl_arrows: flag_set(&cfg.nav_flags, NAV_CTRL_ARR, v[0]); break;
         case id_nav_alt_arrows: flag_set(&cfg.nav_flags, NAV_ALT_ARR, v[0]); break;
         case id_nav_tab_arrows: flag_set(&cfg.nav_flags, NAV_TAB_ARR, v[0]); break;
+        case id_nav_homeend: flag_set(&cfg.nav_flags, NAV_HOMEEND, v[0]); break;
         case id_swe_enabled: flag_set(&cfg.swe_flags, SWE_ON, v[0]); break;
         case id_swe_plain_ralt: flag_set(&cfg.swe_flags, SWE_PLAIN_RALT, v[0]); break;
         case id_swe_alt_keys: flag_set(&cfg.swe_flags, SWE_ALT_KEYS, v[0]); break;

@@ -848,6 +848,15 @@
               ]
             },
             {
+              "label": "Home/End = Ctrl + Home/End (start/end of document)",
+              "type": "toggle",
+              "content": [
+                "id_isycat_nav_homeend",
+                0,
+                68
+              ]
+            },
+            {
               "label": "Ctrl + [Shift] + Left/Right = [Shift] + Home/End",
               "type": "toggle",
               "content": [
