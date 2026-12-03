@@ -103,6 +103,7 @@ enum swe_flag {
     SWE_ON         = 1 << 0, // Swedish letters on the AltGr SE key
     SWE_PLAIN_RALT = 1 << 1, // ...and on a plain Right Alt key
     SWE_ALT_KEYS   = 1 << 2, // [ ; ' as well as a o e
+    SWE_NO_DASH    = 1 << 3, // AltGr + - does not type an em dash (clear = on, so saved settings get it)
     SWE_ALL        = SWE_ON | SWE_PLAIN_RALT | SWE_ALT_KEYS,
 };
 
@@ -455,14 +456,15 @@ static int8_t swe_index(uint16_t keycode) {
         case KC_SCLN: return (cfg.swe_flags & SWE_ALT_KEYS) ? 3 : -1; // ö
         case KC_E: return 4;
         case KC_QUOT: return (cfg.swe_flags & SWE_ALT_KEYS) ? 5 : -1; // ä
+        case KC_MINS: return (cfg.swe_flags & SWE_NO_DASH) ? -1 : 6;  // em dash
         default: return -1;
     }
 }
 
 static void swe_type(int8_t idx, bool upper) {
     // Windows-1252 Alt codes
-    static const char *const lower_codes[] = {"0229", "0246", "0228"}; // å ö ä
-    static const char *const upper_codes[] = {"0197", "0214", "0196"}; // Å Ö Ä
+    static const char *const lower_codes[] = {"0229", "0246", "0228", "0151"}; // å ö ä —
+    static const char *const upper_codes[] = {"0197", "0214", "0196", "0150"}; // Å Ö Ä –
     uint8_t letter = idx / 2;
     send_alt_code(upper ? upper_codes[letter] : lower_codes[letter]);
 }
@@ -941,6 +943,7 @@ enum via_isycat_value {
 #define id_game_color 66
 #define id_game_brightness 67
 #define id_nav_homeend 68
+#define id_swe_dash 69
 
 enum paint_tool { TOOL_NONE = 0, TOOL_CLEAR_ALL, TOOL_FILL_ALL };
 
@@ -970,6 +973,7 @@ static void isycat_get(uint8_t id, uint8_t *v) {
         case id_swe_enabled: v[0] = flag_get(cfg.swe_flags, SWE_ON); break;
         case id_swe_plain_ralt: v[0] = flag_get(cfg.swe_flags, SWE_PLAIN_RALT); break;
         case id_swe_alt_keys: v[0] = flag_get(cfg.swe_flags, SWE_ALT_KEYS); break;
+        case id_swe_dash: v[0] = !flag_get(cfg.swe_flags, SWE_NO_DASH); break;
         case id_ug_mode: v[0] = cfg.ug_mode; break;
         case id_ug_color: v[0] = cfg.ug_hue; v[1] = cfg.ug_sat; break;
         case id_ug_brightness: v[0] = cfg.ug_val; break;
@@ -1028,6 +1032,7 @@ static void isycat_set(uint8_t id, uint8_t *v) {
         case id_swe_enabled: flag_set(&cfg.swe_flags, SWE_ON, v[0]); break;
         case id_swe_plain_ralt: flag_set(&cfg.swe_flags, SWE_PLAIN_RALT, v[0]); break;
         case id_swe_alt_keys: flag_set(&cfg.swe_flags, SWE_ALT_KEYS, v[0]); break;
+        case id_swe_dash: flag_set(&cfg.swe_flags, SWE_NO_DASH, !v[0]); break;
         case id_ug_mode: cfg.ug_mode = v[0] < UG_COUNT ? v[0] : UG_FOLLOW; break;
         case id_ug_color: cfg.ug_hue = v[0]; cfg.ug_sat = v[1]; break;
         case id_ug_brightness: cfg.ug_val = v[0]; break;

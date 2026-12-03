@@ -15,7 +15,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         {    KC_COMM,     KC_DOT,    KC_SLSH,    KC_RSFT,    KC_LEFT,    KC_DOWN,    KC_RGHT,      KC_NO },
     },
     [1] = {
-        {    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS },
+        {    QK_BOOT,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS },
         {    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS,    KC_TRNS },
         {    KC_TRNS,    RGB_SPD,    RGB_VAI,    RGB_SPI,    RGB_HUI,    RGB_SAI,    KC_TRNS,    QK_KB_0 },
         {    KC_TRNS,   RGB_RMOD,    RGB_VAD,    RGB_MOD,    RGB_HUD,    CK_GAME,    KC_TRNS,    KC_TRNS },
