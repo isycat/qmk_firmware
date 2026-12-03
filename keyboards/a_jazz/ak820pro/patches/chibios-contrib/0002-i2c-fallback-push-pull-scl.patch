@@ -1,3 +1,12 @@
+I2C fallback LLD: keep SCL push-pull so it works on SN32
+
+The LCD clock reads an external PCF8563/D8563 RTC on pins the SN32 hardware
+I2C peripheral cannot reach, so the port uses the software I2C fallback LLD.
+In OPENDRAIN=FALSE mode the stock driver releases SCL to input on every
+clock, which the SN32 reads back low, so every transfer times out. This
+keeps SCL push-pull throughout, idles the pins in i2c_lld_start and cleans
+up the SDA read/release ordering.
+
 diff --git a/os/hal/lib/fallback/I2C/hal_i2c_lld.c b/os/hal/lib/fallback/I2C/hal_i2c_lld.c
 index f01acce89a..798dd91f12 100644
 --- a/os/hal/lib/fallback/I2C/hal_i2c_lld.c

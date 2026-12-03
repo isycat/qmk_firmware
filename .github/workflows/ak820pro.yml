@@ -1,0 +1,61 @@
+name: AK820 Pro build
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+    - ak820pro-base
+    paths:
+    - 'keyboards/a_jazz/ak820pro/**'
+    - 'drivers/led/sn32f2xx.c'
+    - 'quantum/painter/**'
+    - '.github/workflows/ak820pro.yml'
+  pull_request:
+    paths:
+    - 'keyboards/a_jazz/ak820pro/**'
+    - 'drivers/led/sn32f2xx.c'
+    - 'quantum/painter/**'
+    - '.github/workflows/ak820pro.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container: ghcr.io/qmk/qmk_cli
+
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+        - {name: default, args: 'a_jazz/ak820pro:default'}
+        - {name: via, args: 'a_jazz/ak820pro:default VIA_ENABLE=yes'}
+        - {name: via-panel-v2, args: 'a_jazz/ak820pro:default VIA_ENABLE=yes LCD_PANEL=v2'}
+        - {name: qp, args: 'a_jazz/ak820pro:default DASHBOARD_BACKEND=qp'}
+        - {name: isycat, args: 'a_jazz/ak820pro:isycat'}
+        - {name: isycat-panel-v2, args: 'a_jazz/ak820pro:isycat LCD_PANEL=v2'}
+
+    steps:
+    - name: Disable safe.directory check
+      run: git config --global --add safe.directory '*'
+
+    - uses: actions/checkout@v6
+      with:
+        submodules: true
+
+    - name: Apply ChibiOS-Contrib patches
+      run: bash keyboards/a_jazz/ak820pro/patches/apply.sh
+
+    - name: Build
+      run: |
+        make -j$(nproc) ${{ matrix.target.args }}
+        mkdir -p out
+        for f in a_jazz_ak820pro_*.bin; do mv "$f" "out/${f%.bin}_${{ matrix.target.name }}.bin"; done
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: ak820pro-${{ matrix.target.name }}
+        path: out/*.bin
+        if-no-files-found: error
