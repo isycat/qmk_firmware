@@ -112,6 +112,7 @@ definition = {
                 toggle("AltGr SE key + a / o / e = å / ö / ä", "id_isycat_swe_enabled", 6),
                 toggle("Also on a plain Right Alt key", "id_isycat_swe_plain_ralt", 11, swe_on),
                 toggle("Also with [ ; ' (å ö ä)", "id_isycat_swe_alt_keys", 12, swe_on),
+                toggle("AltGr SE key + - = — (Shift: –)", "id_isycat_swe_dash", 61, swe_on),
             ]},
             {"label": "Tap/Hold keys", "content": [
                 item

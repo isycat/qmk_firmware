@@ -17,14 +17,14 @@ from `g_led_config`, so there is no per-variant code.
 ## Flashing
 
 First flash, from Glorious' stock CORE firmware: unplug, hold Fn+\ (ISO: Fn+Backspace) and plug in.
-Once QMK is on: hold Esc while plugging in (also clears saved settings), or press Fn+\.
+Once QMK is on: hold Esc while plugging in (also clears saved settings), or press Fn+Esc or Fn+\.
 Last resort: hold the reset button on the PCB (under the bottom plate) while plugging in.
 Then flash the `.bin` for your variant with QMK Toolbox (0.3 or newer for the WB32 rev2). Glorious publishes the stock CORE firmware if you want to go back.
 
 ## What it does
 
 Same as the CTRL keymap: the navigation remaps (Ctrl+PgUp/PgDn, Ctrl/Alt+[Shift]+Left/Right,
-Ctrl+Alt+Left/Right), `AltGr SE` Swedish letters via Windows Alt codes, the `PP_TD` Play/Next key,
+Ctrl+Alt+Left/Right), `AltGr SE` Swedish letters and AltGr + - em dash (Shift: en dash) via Windows Alt codes, the `PP_TD` Play/Next key,
 Tap/Hold keys TH 1-4, lighting zones, per-key paint and palette, all switchable from VIA.
 
 Differences from the CTRL version:
@@ -39,7 +39,7 @@ Differences from the CTRL version:
 
 Default layer differences from Glorious' default: Caps Lock is F24, left Win is TH 1 (hold Win, tap
 Alt+F23), Right Alt is `AltGr SE`. Fn layer: PrtSc = Scroll Lock, Del = Insert, PgUp = Home,
-\ = bootloader, Q-T / A-G = lighting (as on the CTRL), Z = cycle zones, N = NKRO toggle.
+Esc or \ = bootloader, Q-T / A-G = lighting (as on the CTRL), Z = cycle zones, N = NKRO toggle.
 
 ## VIA
 
