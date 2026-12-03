@@ -6,7 +6,7 @@ permissions:
 on:
   push:
     branches:
-    - ak820pro-base
+    - ak820-pro
     paths:
     - 'keyboards/a_jazz/ak820pro/**'
     - 'drivers/led/sn32f2xx.c'

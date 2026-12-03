@@ -1,6 +1,6 @@
 # AJAZZ / EPOMAKER AK820 Pro – isycat VIA keymap
 
-Port of the Drop CTRL v1 isycat keymap (`massdrop/ctrl/keymaps/isycat` on the `ctrl-v1-via`
+Port of the Drop CTRL v1 isycat keymap (`massdrop/ctrl/keymaps/isycat` on the `drop-ctrl-v1`
 branch) to the AK820 Pro. The board support code (LCD, Bluetooth/2.4G, RGB driver, knob, clock)
 is fpb's community port (branch `ak820pro-lcd-flash` of github.com/fpb/qmk_firmware, QMK ~0.31).
 This keymap only adds the keymap logic. Build it separately from the CTRL, which stays on 0.26.11.
