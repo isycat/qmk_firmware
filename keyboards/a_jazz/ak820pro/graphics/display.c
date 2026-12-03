@@ -165,6 +165,36 @@ static void draw_clock_time(void) {
     clock_force_repaint = false;
 }
 
+// Picture in place of the clock. The picture is the flash asset ASSET_ZZ_PICTURE
+// (any size up to 128x92, centred in the zone below the battery gauge). The
+// keymap decides whether it is shown; if the asset isn't in flash (older asset
+// blob), the clock is drawn instead.
+__attribute__((weak)) bool display_show_picture_user(void) {
+    return false;
+}
+
+static bool picture_view(void) {
+    return display_show_picture_user() && flash_asset(ASSET_ZZ_PICTURE) != NULL;
+}
+
+#define ZONE_TOP 36   // same as ZONE_Y0 below (top of the swappable content zone)
+
+// Clock view content: the clock, or the picture. The picture is static, so it
+// is drawn only on a forced repaint (the zone was just cleared).
+static void draw_clock_view(void) {
+    if (!picture_view()) {
+        draw_clock_time();
+        return;
+    }
+    if (clock_force_repaint) {
+        const flash_asset_t *a = flash_asset(ASSET_ZZ_PICTURE);
+        if (a->w <= PANEL_WIDTH && a->h <= PANEL_HEIGHT - ZONE_TOP)   // never blit past the panel edge
+            lcd_draw_flash_image(ASSET_ZZ_PICTURE, (PANEL_WIDTH - a->w) / 2,
+                                 ZONE_TOP + (PANEL_HEIGHT - ZONE_TOP - a->h) / 2);
+    }
+    clock_force_repaint = false;
+}
+
 uint32_t display_redraw_dashboard(uint32_t trigger_time, void *cb_arg) {
     splash_cleared = true;
 
@@ -186,7 +216,7 @@ uint32_t display_redraw_dashboard(uint32_t trigger_time, void *cb_arg) {
     draw_date(true);              // date on the status line (both views)
     draw_status(true);           // connection digit + battery gauge
     if (nowplaying_view()) draw_nowplaying(true);
-    else                   draw_clock_time();
+    else                   draw_clock_view();
 
     return 0; // one-shot
 }
@@ -357,7 +387,13 @@ static void redraw_view_content(void) {
     np_invalidate();                                  // zone cleared -> resync the now-playing diff
     clock_force_repaint = true;                       // force the clock cells to repaint
     if (nowplaying_view()) draw_nowplaying(true);     // force: full block over the cleared zone
-    else                   draw_clock_time();
+    else                   draw_clock_view();
+}
+
+// Repaint the content zone after the clock/picture setting changes.
+void display_refresh_view(void) {
+    if (display_paused || !splash_cleared) return;   // the next full repaint picks it up
+    redraw_view_content();
 }
 
 // Keycode hook: toggle "force the clock" while media is playing.
@@ -407,7 +443,7 @@ void display_housekeeping_task(void) {
         last_sec = sec;
         draw_date(false);
         draw_battery_gauge(false);
-        if (!view) draw_clock_time();        // clock ticks
+        if (!view) draw_clock_view();        // clock ticks (the picture is static)
     }
 }
 
