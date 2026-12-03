@@ -31,11 +31,13 @@ host's Num Lock (AHK sets it in fullscreen apps) and Fn+G toggles it.
 ### Keys this board doesn't have
 
 The AK820 Pro is a 75% board without Pause, Scroll Lock, Print Screen, Insert or End keys. The
-default Fn layer adds them:
+right column is Del, PgUp, PgDn here (stock has Home on top), and the key right of F12 stays Del.
+Home is Ctrl+Left. The default Fn layer adds the missing keys:
 
 | Key | Fn + key |
 |---|---|
-| Del | Scroll Lock |
+| Del (right column) | Scroll Lock |
+| Del (right of F12) | Screen on/off (was Fn+Home) |
 | Backspace | Insert |
 | PgUp | Print Screen |
 | PgDn | End |
@@ -45,7 +47,7 @@ default Fn layer adds them:
 | Knob press | Mute |
 
 Everything else on the Fn layer is fpb's: Fn+Esc bootloader, Fn+F1..F12 media, Fn+Q/W/E Bluetooth
-slots, Fn+R 2.4G, Fn+P pair, Fn+Home screen on/off, Fn+X lights on/off, Fn+arrows hue/brightness.
+slots, Fn+R 2.4G, Fn+P pair, Fn+X lights on/off, Fn+arrows hue/brightness.
 
 ## Lighting
 
