@@ -1,3 +1,12 @@
+SN32 SPI v2 LLD: SPI1 (flash) to SPI0 (LCD) DMA extension
+
+Adds spiSN32FlashDmaPrepare/Fire/Busy. The DMA registers live on SPI0, so the
+driver borrows SPI0 for the data phase (8-bit command config, then 16-bit
+pixel words), arms it and services completion in its own SPI0 handler,
+restoring 8-bit mode and the FIFO interrupt enable so a following spiSend
+still completes (gated by SN32_SPI0_FLASH_DMA_DRIVER_RESIDENT). Enabled by
+SN32_SPI0_FLASH_DMA in mcuconf.h. Must be applied after 0004.
+
 diff --git a/os/hal/ports/SN32/LLD/SN32F2xx/SPI/hal_spi_v2_lld.c b/os/hal/ports/SN32/LLD/SN32F2xx/SPI/hal_spi_v2_lld.c
 index 36652b9f0d..374adbc308 100644
 --- a/os/hal/ports/SN32/LLD/SN32F2xx/SPI/hal_spi_v2_lld.c

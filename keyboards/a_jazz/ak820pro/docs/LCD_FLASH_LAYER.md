@@ -1,22 +1,10 @@
-# AK820 Pro — flash-backed LCD layer (design + roadmap)
+# AK820 Pro — flash-backed LCD layer (design record)
 
-> **Status (2026-07): the foundation is DONE.** The bare-metal LCD bus, the interrupt-driven
-> flash→LCD DMA animation, and QP/DMA coexistence are all working and shipped across three
-> branches — see `docs/LCD_DMA_BRANCHES.md` for the branch-by-branch comparison. This file is
-> now the **forward** roadmap (what's left) plus the design rationale, corrected for what we
-> actually learned. Superseded predictions are called out inline.
->
-> **Stage C is DONE**: the dashboard runs entirely on pre-rendered RGB565 tiles and the
-> QGF/QFF decoders are gone. This tile renderer now ships as the **`custom` backend** of
-> `ak820pro-lcd-flash` (the standalone bare-metal `-tiles` branch it was first
-> proven on has been retired). Branch attributions below are historical.
->
-> **Stage D is DONE too.** All art lives in external flash and is DMA-drawn; the
-> firmware embeds none of it. Firmware dropped **133556 -> 75380 bytes (58 KB
-> reclaimed**, 29% of the 256 KB budget). Provisioning runs over raw HID on VIA
-> custom-value channel 0x11, driven by `ak820ctl`. Verified on hardware: splash,
-> clock, date, icons and battery all render from flash with the matrix scan
-> holding a steady 1396 Hz.
+> **Design record.** This is the development log of the flash-backed LCD layer: the design,
+> what was learned on hardware and the measurements behind it. All stages below are done and
+> shipped; branch names refer to development branches in the original port's repository
+> (github.com/fpb/qmk_firmware) and are kept for history. For how the code is laid out now,
+> see [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Vision (refined)
 Drive as much of the LCD as possible from pre-rendered **RGB565 tiles** blitted with minimal
@@ -46,8 +34,8 @@ frequently recoloured.
 - **Bare-metal LCD bus** (`graphics/lcd_bus.c`): SPI0 bring-up, SPI1 (flash), `lcd_window`,
   pipelined `tx_bulk`, and the SPI1→SPI0 flash→LCD DMA with completion via the SPI0 IRQ.
 - **Animation** plays non-blocking from external flash (`ANIM_BASE`, 8×0x8000 frames at
-  `hdr+0x100`; see [[ak820pro-flash-animation-layout]]).
-- **QP/DMA coexistence — SOLVED**, three ways (details in `docs/LCD_DMA_BRANCHES.md`):
+  `hdr+0x100`).
+- **QP/DMA coexistence — SOLVED**, three ways (summary in [ARCHITECTURE.md](ARCHITECTURE.md)):
   - `ak820pro-flashlcd` — QP removed; bare-metal dashboard decodes qgf/qff in-house.
   - `ak820pro-flashlcd-qp` — QP over our custom comms; gate `qc_start/stop` on `anim_active()`.
   - `ak820pro-flashlcd-qp-lld` — QP over the **stock** gc9107 driver; DMA serviced via a weak
@@ -162,4 +150,4 @@ embedded art left to fall back on. The console prints the provisioning command.
 - The **stock ChibiOS SN32 SPI** driver transfers **one byte per interrupt**, ~10× slower for
   bulk pixels — this is why `-qp-lld`'s full dashboard redraw dips the scan to ~700 Hz. It is
   driver overhead, **not** the SPI clock (divisor 2 already maps to clkdiv 0 = 24 MHz via a
-  fall-through in `spi_master.c`'s SN32 divisor switch). See `docs/LCD_DMA_BRANCHES.md`.
+  fall-through in `spi_master.c`'s SN32 divisor switch). See [ARCHITECTURE.md](ARCHITECTURE.md).

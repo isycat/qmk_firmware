@@ -28,8 +28,9 @@
 #define SN32_SERIAL_USE_UART2 TRUE
 
 // RGB matrix hardware PWM spreads the 15 columns over three CT16 timers
-// (CT16B0/B1/B2) because CT16B1 alone has only 12 PWM channels. See
-// docs/HARDWARE_PWM.md for the column->(timer,channel) map and PFPA constants.
+// (CT16B0/B1/B2) because CT16B1 alone has only 12 PWM channels. The
+// column->(timer,channel) map and PFPA constants are in config.h; the driver
+// side is patch 0001 in patches/chibios-contrib.
 // (No SN32_PWM_NO_RESET: hardware PWM wants the period match to auto-reset the
 // counter; only the old software-PWM path re-armed the counter manually.)
 // The ChibiOS OS-tick free-running counter defaults to CT16B0 -- but hardware PWM

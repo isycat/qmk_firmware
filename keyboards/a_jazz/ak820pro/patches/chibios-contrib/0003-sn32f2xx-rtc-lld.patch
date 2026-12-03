@@ -1,3 +1,8 @@
+SN32F2xx: on-chip RTC LLD
+
+Adds the SN32 RTC low level driver (hal_rtc_lld.c/.h) and the platform.mk
+line that pulls RTC/driver.mk into the build.
+
 diff --git a/os/hal/ports/SN32/LLD/SN32F2xx/RTC/hal_rtc_lld.c b/os/hal/ports/SN32/LLD/SN32F2xx/RTC/hal_rtc_lld.c
 index 7095346833..753a3cd3be 100644
 --- a/os/hal/ports/SN32/LLD/SN32F2xx/RTC/hal_rtc_lld.c

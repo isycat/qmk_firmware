@@ -1,8 +1,9 @@
 // Copyright 2026 Fernando Birra
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// [QP COEXISTENCE BRANCH] Dashboard rendered by Quantum Painter through our bare-metal
-// SPI0 bus (graphics/lcd_bus.c), coexisting with the interrupt-driven flash DMA.
+// Quantum Painter dashboard backend (DASHBOARD_BACKEND=qp): dashboard and splash
+// drawn by QP's gc9107_spi driver from embedded qgf/qff assets, coexisting with
+// the interrupt-driven flash->LCD DMA used for animations (graphics/lcd_bus_qp.c).
 
 #include "graphics/display.h"
 #include "lcd_bus.h"

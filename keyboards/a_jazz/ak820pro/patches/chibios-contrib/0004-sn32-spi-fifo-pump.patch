@@ -1,3 +1,10 @@
+SN32 SPI v2 LLD: FIFO-batched transfer pump
+
+The stock pump sends one byte per interrupt and waits for its RX word before
+the next, so SCLK idles for the whole IRQ latency between bytes. This primes
+the TX FIFO on kick-off and drains all RX and refills TX to full per IRQ
+(RXFIFOTH=0 for tail delivery).
+
 --- a/os/hal/ports/SN32/LLD/SN32F2xx/SPI/hal_spi_v2_lld.h
 +++ b/os/hal/ports/SN32/LLD/SN32F2xx/SPI/hal_spi_v2_lld.h
 @@ -156,7 +156,8 @@

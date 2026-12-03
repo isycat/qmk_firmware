@@ -15,7 +15,8 @@
 /* The 15 columns exceed CT16B1's 12 PWM channels, so hardware PWM spreads them over
  * three timers (CT16B0/B1/B2). Map is in COL_PINS order:
  *   A4 A5 C0 C1 C2 C3 A6 A7 C4 C5 C6 C7 C14 C8 C9
- * and the SN_PFPA pin-mux constants are datasheet-verified (docs/HARDWARE_PWM.md). */
+ * and the SN_PFPA pin-mux constants are datasheet-verified (driver side: patch 0001
+ * in patches/chibios-contrib). */
 #define SN32F2XX_PWM_MULTI_TIMER
 #define SN32F2XX_PWM_COL_MAP { \
     {&PWMD1, 4}, {&PWMD1, 5}, {&PWMD1, 8}, {&PWMD2, 1}, {&PWMD2, 2}, {&PWMD2, 3}, \
@@ -76,12 +77,12 @@
 
 
 // Idle thread does NOT sleep on WFI. WFI-idle (lower idle current) was tried, made
-// "safe" by efl_ramtext.diff (EFL flash program/erase run from SRAM so a VIA/eeconfig
+// "safe" by patch 0006 in patches/chibios-contrib (EFL flash program/erase run from SRAM so a VIA/eeconfig
 // write can't stall the vector fetch and drop the WFI wakeup) -- but it proved
 // silicon/unit-dependent: on some units the WFI wakeup is still lost during boot and
 // the keyboard hangs before it enumerates (matrix + panel + flash all through SPI/DMA
-// IRQs). FALSE is robust across units (matches the embedded branch, which never hit
-// this). The idle-current it forgoes is negligible next to the LCD backlight + RGB,
+// IRQs). FALSE is robust across units (an earlier build with embedded LCD assets
+// never hit this). The idle-current it forgoes is negligible next to the LCD backlight + RGB,
 // which the idle-sleep feature already blanks after DISPLAY_SLEEP_TIMEOUT_MS.
 #define CORTEX_ENABLE_WFI_IDLE FALSE
 

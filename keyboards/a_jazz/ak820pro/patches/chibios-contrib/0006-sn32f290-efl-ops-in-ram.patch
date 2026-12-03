@@ -1,3 +1,11 @@
+SN32F290 EFL: run flash program/erase from SRAM
+
+Links efl_lld_program, efl_lld_start_erase_sector and sn32_flash_wait_busy
+into .ramtext. VIA keeps its dynamic keymap in internal flash through EFL
+wear-leveling; running these from flash stalls instruction and vector fetch
+long enough to lose the SPI0 DMA completion IRQ and the WFI wakeup, which
+hangs the board. From RAM, IRQs keep being serviced and WFI idle can stay on.
+
 diff --git a/os/hal/ports/SN32/SN32F290/hal_efl_lld.c b/os/hal/ports/SN32/SN32F290/hal_efl_lld.c
 index cd257b325f..8cf49a60a0 100644
 --- a/os/hal/ports/SN32/SN32F290/hal_efl_lld.c

@@ -1,3 +1,6 @@
+// Copyright 2026 isycat
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 /* Deep sleep on battery for the AK820 Pro (SN32F290 / HFD80CP100).
  *
  * fpb's port only blanks the lights and screen when idle; the MCU keeps
