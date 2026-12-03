@@ -74,6 +74,17 @@ slots, Fn+R 2.4G, Fn+P pair, Fn+X lights on/off, Fn+arrows hue/brightness.
   sleeps, the screen clock stands still until the next resync, and messages from the radio (Caps or
   Num Lock changes) are missed.
 
+## Screen picture
+
+VIA, Lighting, Screen, "Below the status bar": **Picture** (default) or **Clock**. The picture
+replaces the big clock; the status line (Mac/Win, connection, date) and the battery bar stay. Now
+playing still takes the area over while media plays.
+
+The picture is an extra screen asset named `zz_picture` (any size up to 128x92, drawn centred
+below the battery bar), packed by `mkraw.py --flash` with the other screen images and written to
+the screen flash. The name sorts last, so the other asset ids don't move. If the screen flash has
+no picture yet, the clock shows instead.
+
 ## VIA
 
 Load `via/ak820_pro_isycat.json` in VIA (Settings, "Show Design tab", then Design, "Load Draft

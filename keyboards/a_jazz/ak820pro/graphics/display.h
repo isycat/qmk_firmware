@@ -19,6 +19,12 @@ void display_toggle_power(void);
 // play; this key overrides back to the clock and back). See media/media.h.
 void display_toggle_media(void);
 
+// Show the picture (flash asset ASSET_ZZ_PICTURE) in place of the clock.
+// Weak, default false; the keymap overrides it. Call display_refresh_view()
+// after the answer changes. (Custom backend only; QP ignores both.)
+bool display_show_picture_user(void);
+void display_refresh_view(void);
+
 // Enter/exit the low-power display state (panel sleep-in + backlight off, repaint
 // paused). Idempotent. Driven by host-suspend now; reused by the idle-sleep timer.
 void display_enter_sleep(void);

@@ -17,6 +17,7 @@
 #include QMK_KEYBOARD_H
 #include "ak820pro.h"
 #include "graphics/lcd_bus.h"
+#include "graphics/display.h"
 #include "lib/lib8tion/lib8tion.h"
 #include "keymap_introspection.h"
 #include "connection.h"
@@ -122,6 +123,11 @@ enum sleep_flag {
     SLEEP_SCRL_AWAKE = 1 << 0, // don't sleep the lights/screen while Scroll Lock is on
 };
 
+/* 0 is the picture, so settings saved before this option existed (spare bytes
+ * are 0) show the picture too. Without a picture in the screen's flash, the
+ * board draws the clock either way. */
+enum screen_view { SCREEN_PICTURE = 0, SCREEN_CLOCK };
+
 enum lighting_zone { ZONE_ALL = 0, ZONE_OFF, ZONE_COUNT };
 
 typedef struct __attribute__((packed)) {
@@ -148,7 +154,8 @@ typedef struct __attribute__((packed)) {
     uint16_t th_hold[TH_COUNT]; // Tap/Hold keys: keycode held on hold
     uint16_t f1_target;         // what F1 sends outside game mode
     uint8_t  deep_min;          // MCU deep sleep on battery after this many idle minutes, 0 = off
-    uint8_t  future[38];        // headroom so later settings don't move VIA's data
+    uint8_t  screen_view;       // screen below the battery gauge: SCREEN_PICTURE (0) or SCREEN_CLOCK
+    uint8_t  future[37];        // headroom so later settings don't move VIA's data
 } user_config_t;
 
 _Static_assert(sizeof(user_config_t) == EECONFIG_USER_DATA_SIZE, "EECONFIG_USER_DATA_SIZE mismatch");
@@ -172,6 +179,10 @@ enum swe_flag {
 
 static user_config_t cfg;
 static bool          game_mode; // see Game mode section
+
+bool display_show_picture_user(void) {
+    return cfg.screen_view == SCREEN_PICTURE;
+}
 
 static void cfg_defaults(void) {
     cfg = (user_config_t){
@@ -1022,6 +1033,7 @@ enum via_isycat_value {
 #define id_sleep_minutes 68
 #define id_sleep_scrl_awake 69
 #define id_deep_sleep_minutes 70
+#define id_screen_view 71
 
 enum paint_tool { TOOL_NONE = 0, TOOL_CLEAR_ALL, TOOL_FILL_ALL };
 
@@ -1085,6 +1097,7 @@ static void isycat_get(uint8_t id, uint8_t *v) {
         case id_sleep_minutes: v[0] = cfg.sleep_min; break;
         case id_sleep_scrl_awake: v[0] = flag_get(cfg.sleep_flags, SLEEP_SCRL_AWAKE); break;
         case id_deep_sleep_minutes: v[0] = cfg.deep_min; break;
+        case id_screen_view: v[0] = cfg.screen_view; break;
         case id_td_term: v[0] = cfg.td_term_10ms; break;
     }
 }
@@ -1146,6 +1159,10 @@ static void isycat_set(uint8_t id, uint8_t *v) {
         case id_sleep_minutes: cfg.sleep_min = v[0] > 60 ? 60 : v[0]; break;
         case id_sleep_scrl_awake: flag_set(&cfg.sleep_flags, SLEEP_SCRL_AWAKE, v[0]); break;
         case id_deep_sleep_minutes: cfg.deep_min = v[0] > 120 ? 120 : v[0]; break;
+        case id_screen_view:
+            cfg.screen_view = v[0] == SCREEN_CLOCK ? SCREEN_CLOCK : SCREEN_PICTURE;
+            display_refresh_view();
+            break;
         case id_td_term: cfg.td_term_10ms = v[0] < 10 ? 10 : v[0]; break;
     }
 }

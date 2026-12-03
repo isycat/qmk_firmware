@@ -90,6 +90,10 @@ definition = {
                 {"label": "On battery: deep sleep after (minutes, 0 = off; experimental)", "type": "range",
                  "options": [0, 120], "content": ["id_isycat_deep_sleep_minutes", 0, 70]},
             ]},
+            {"label": "Screen", "content": [
+                {"label": "Below the status bar", "type": "dropdown",
+                 "options": ["Picture", "Clock"], "content": ["id_isycat_screen_view", 0, 71]},
+            ]},
             {"label": "Scroll Lock indicator", "content": [
                 toggle("Show Scroll Lock on the key that has Scroll Lock (base layer, else Fn layer)", "id_isycat_ind_enabled", 2),
                 {"showIf": "{id_isycat_ind_enabled} == 1", "label": "Color", "type": "color",

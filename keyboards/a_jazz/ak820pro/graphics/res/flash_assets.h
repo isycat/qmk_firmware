@@ -6,7 +6,7 @@
 
 #define FLASH_ASSET_MAGIC 0x53414B41
 #define FLASH_ASSET_VERSION 1
-#define FLASH_ASSET_COUNT 8
+#define FLASH_ASSET_COUNT 9
 
 enum {
     ASSET_2_4_G_ICON_24X24             = 0,   // 24x24
@@ -17,4 +17,5 @@ enum {
     ASSET_CABLE_ICON_24X24             = 5,   // 24x24
     ASSET_SONIXQMK                     = 6,   // 128x128
     ASSET_WINDOWS_ICON_24X24           = 7,   // 24x24
+    ASSET_ZZ_PICTURE                   = 8,   // up to 128x92: picture in place of the clock
 };

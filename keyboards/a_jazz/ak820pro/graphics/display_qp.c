@@ -485,3 +485,6 @@ void display_draw_2_4_g_logo(void) {
     if(splash_cleared && !display_paused)
         qp_drawimage(qp_display, 32, 0, qp_2_4g_logo);
 }
+
+// The picture-in-place-of-the-clock option is custom-backend only.
+void display_refresh_view(void) {}
