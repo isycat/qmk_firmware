@@ -1,14 +1,14 @@
 """Build via/ak820_pro_isycat.json (VIA v3 draft definition).
 
-Usage: python3 tools/gen_via_definition.py [../../via.json]
-The base file (fpb's board definition, keyboards/a_jazz/ak820pro/via.json) supplies the
+Usage: python3 tools/gen_via_definition.py [../../via/ak820pro.json]
+The base file (fpb's board definition, keyboards/a_jazz/ak820pro/via/ak820pro.json) supplies the
 physical layout and the board's own custom keycodes; everything else is defined here.
 Value ids must match `enum via_isycat_value` in keymap.c (custom channel 0).
 """
 import json, os, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-base = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "..", "..", "via.json")))
+base = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "..", "..", "via", "ak820pro.json")))
 
 # Must match the enabled effects in this build (keymap.c static-asserts the count).
 EFFECTS = """SOLID_COLOR ALPHAS_MODS GRADIENT_UP_DOWN GRADIENT_LEFT_RIGHT BREATHING BAND_SAT BAND_VAL

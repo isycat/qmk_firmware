@@ -1,13 +1,11 @@
 // Copyright 2026 Fernando Birra
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// [UNIFIED EXPERIMENT — ak820pro-flashlcd-unified]
-// LCD bus over the ChibiOS SN32 SPI driver: SPI0 (the panel) uses spiSend (FIFO-
-// batched by spi_fifo_pump.diff) for all commands/pixels, and the flash->LCD DMA is
-// the driver's spiSN32FlashDma* extension. SPI1 (flash reads) stays bare-metal. This
-// is the experiment sibling of ak820pro-flashlcd-tiles (which does the same drawing
-// fully bare-metal) -- built to measure whether one driver can replace the bare-metal
-// bus without losing throughput. See docs/LCD_FLASH_LAYER.md.
+// LCD bus for the custom dashboard backend, over the ChibiOS SN32 SPI driver.
+// SPI0 (the panel) uses spiSend for all commands and pixels (FIFO-batched by
+// patch 0004 in patches/chibios-contrib), SPI1 (external flash) goes through
+// graphics/flash_io.c, and the flash->LCD DMA is the driver's spiSN32FlashDma*
+// extension (patch 0005). See docs/ARCHITECTURE.md and docs/LCD_FLASH_LAYER.md.
 
 #include <string.h>
 
@@ -74,8 +72,8 @@ extern void display_set_paused(bool paused);   // graphics/display.c
 // ---------------------------------------------------------------------------
 // Low-level bus
 // ---------------------------------------------------------------------------
-// [UNIFIED EXPERIMENT] SPI0 (the LCD) is driven by the ChibiOS SN32 SPI driver
-// (spiSend, FIFO-batched by spi_fifo_pump.diff) instead of bare-metal pokes, and
+// SPI0 (the LCD) is driven by the ChibiOS SN32 SPI driver
+// (spiSend, FIFO-batched by patch 0004) instead of bare-metal pokes, and
 // the flash->LCD DMA is its extension (spiSN32FlashDma*). We keep manual CS/DC as
 // GPIO; every SPI0 byte goes through the driver, because leaving the driver's RX
 // FIFO IRQ enabled while poking SN_SPI0->DATA directly would fire its handler

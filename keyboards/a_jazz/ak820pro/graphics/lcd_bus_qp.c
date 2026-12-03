@@ -1,7 +1,7 @@
 // Copyright 2026 Fernando Birra
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// [ak820pro-flashlcd-qp-lld]
+// LCD bus for the Quantum Painter backend (DASHBOARD_BACKEND=qp).
 // QP drives the GC9107 through the STOCK ChibiOS SPI0 driver (gc9107_spi). This file
 // keeps ONLY the flash SPI1 (bare-metal) + the panel command/window helpers. The
 // SPI-to-SPI flash->LCD DMA is a driver extension (spiSN32FlashDma*, in the patched
@@ -9,9 +9,8 @@
 // the DMA data phase and services completion on the driver's own SPI0 vector, so this
 // file no longer configures SPI0 or hooks the vector. During an animation QP is paused.
 //
-// This branch tests QP-over-stock-ChibiOS-SPI coexisting with the background DMA,
-// unlike QP-over-our-bare-metal-comms which corrupted the top rows. See
-// docs/LCD_FLASH_LAYER.md.
+// QP over the stock ChibiOS SPI driver coexists with the background DMA (an earlier
+// QP-over-bare-metal-comms design corrupted the top rows). See docs/ARCHITECTURE.md.
 
 #include "quantum.h"
 #include "gpio.h"

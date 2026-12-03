@@ -1,3 +1,6 @@
+// Copyright 2026 isycat
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 /* AJAZZ / EPOMAKER AK820 Pro (a_jazz/ak820pro) VIA keymap for isycat.
  *
  * Port of the Drop CTRL v1 isycat keymap (massdrop/ctrl/keymaps/isycat):
@@ -10,7 +13,6 @@
  *   - All of the above configurable from VIA via a custom definition JSON (via/ folder)
  *
  * Board support (LCD, wireless, RGB driver, knob) is fpb's port; this file only adds keymap logic.
- * GPL-2.0-or-later.
  */
 #include QMK_KEYBOARD_H
 #include "ak820pro.h"

@@ -1,11 +1,11 @@
 # Dashboard backend selector. Both backends sit on the same dualspi SPI base (SPI0
 # + SPI1 through the ChibiOS driver, flash->LCD DMA extension). Pick with e.g.
-#   qmk compile -kb a_jazz/ak820pro -km via -e DASHBOARD_BACKEND=qp
+#   qmk compile -kb a_jazz/ak820pro -km default -e DASHBOARD_BACKEND=qp
 #   - custom (default): bare-metal RGB565 tile dashboard, assets in EXTERNAL flash,
 #                       SPI1 driver-managed (spiExchange). No Quantum Painter.
 #   - qp:               Quantum Painter dashboard + splash from EMBEDDED qgf/qff via
 #                       the stock gc9107_spi driver; SPI1 bare-metal DMA source.
-# See docs/LCD_FLASH_PLAN.md.
+# See docs/ARCHITECTURE.md.
 DASHBOARD_BACKEND ?= custom
 
 ifeq ($(strip $(DASHBOARD_BACKEND)),qp)
@@ -40,7 +40,7 @@ endif
 # instead of Y and needs inversion, or the picture comes out upside-down with
 # swapped/inverted colours ("looks like broken firmware"). Both backends
 # (lcd_bus.c and lcd_bus_qp.c/display_qp.c) read LCD_PANEL_V1/V2. Pick with e.g.
-#   qmk compile -kb a_jazz/ak820pro -km via -e LCD_PANEL=v2
+#   qmk compile -kb a_jazz/ak820pro -km default -e LCD_PANEL=v2
 # See the MADCTL/inversion comment in graphics/lcd_bus.c for the byte-level detail.
 LCD_PANEL ?= v1
 
@@ -57,16 +57,15 @@ endif
 BLUETOOTH_ENABLE = yes
 BLUETOOTH_DRIVER = custom
 
-# WIP: external PCF8563 RTC over the ChibiOS software (bit-banged) I2C fallback LLD.
-# Swaps the SN32 HW I2C driver for the SW fallback; rtc.c drives it via the I2C HAL
-# API. Does NOT work on hardware yet (compiles/links fine) -- see rtc.c.
+# External PCF8563 RTC over the ChibiOS software (bit-banged) I2C fallback LLD:
+# its pins are out of reach of the SN32 hardware I2C peripheral. Needs
+# patches/chibios-contrib/0002-i2c-fallback-push-pull-scl.patch.
 USE_HAL_I2C_FALLBACK = yes
 
 SRC += bluetooth/ch582f_ajazz.c
 
-# Dashboard graphics (custom backend) live in EXTERNAL FLASH, not firmware. Generate
-# the blob with `python3 graphics/res/mkraw.py --flash` and upload once per keyboard:
-#   ak820ctl flash write 0x0CE0000 graphics/res/flash_assets.bin
+# Dashboard graphics (custom backend) live in EXTERNAL FLASH, not firmware. Build
+# and upload them once per keyboard with ak820ctl (github.com/fpb/time-util-ak820pro).
 # The firmware reads the index at boot (flash_assets_init) and DMA-draws by id.
 
 SRC += graphics/flash_io.c

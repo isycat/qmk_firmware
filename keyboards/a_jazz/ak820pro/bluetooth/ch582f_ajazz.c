@@ -1,3 +1,6 @@
+// Copyright 2026 Fernando Birra
+// SPDX-License-Identifier: GPL-2.0-or-later
+
 #include "ch582f_ajazz.h"
 #include "bluetooth.h"
 #include "quantum.h"
