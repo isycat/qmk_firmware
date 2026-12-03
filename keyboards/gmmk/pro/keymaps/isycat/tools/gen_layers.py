@@ -22,7 +22,7 @@ LAYERS = [
     KC_LCTL CK_TH1 KC_LALT KC_SPC CK_SWALT MO(1) KC_RCTL KC_LEFT KC_DOWN KC_RGHT
     KC_NUHS KC_NUBS''',
     # 1: Fn
-    '''_ _ _ _ _ _ _ _ _ _ _ _ _ KC_SCRL CK_PPTD
+    '''QK_BOOT _ _ _ _ _ _ _ _ _ _ _ _ KC_SCRL CK_PPTD
     _ _ _ _ _ _ _ _ _ _ _ _ _ _ KC_INS
     _ RM_SPDD RM_VALU RM_SPDU RM_HUEU RM_SATU _ _ _ _ _ _ _ QK_BOOT KC_HOME
     _ RM_PREV RM_VALD RM_NEXT RM_HUED RM_SATD _ _ _ _ _ _ _ _
