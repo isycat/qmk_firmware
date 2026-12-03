@@ -1,0 +1,24 @@
+diff --git a/src/usb_device_hidapi.c b/src/usb_device_hidapi.c
+index 26f262d..6a49929 100644
+--- a/src/usb_device_hidapi.c
++++ b/src/usb_device_hidapi.c
+@@ -49,7 +49,18 @@ void usb_device_exit(void) {
+ }
+ 
+ usb_device_t *usb_device_open(uint16_t vid, uint16_t pid) {
+-  hid_device *handle = hid_open(vid, pid, NULL);
++  /* OEM firmware exposes several HID interfaces; the reboot command is a
++   * feature report that only the vendor-defined one (usage page >= 0xFF00)
++   * accepts. Prefer that interface, fall back to the first one. */
++  hid_device *handle = NULL;
++  struct hid_device_info *devs = hid_enumerate(vid, pid);
++  for (struct hid_device_info *d = devs; d && !handle; d = d->next) {
++    if (d->usage_page >= 0xFF00)
++      handle = hid_open_path(d->path);
++  }
++  hid_free_enumeration(devs);
++  if (!handle)
++    handle = hid_open(vid, pid, NULL);
+   if (!handle)
+     return NULL;
+ 
