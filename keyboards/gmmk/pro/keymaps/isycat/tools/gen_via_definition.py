@@ -134,5 +134,7 @@ definition = {
 }
 
 out = os.path.join(here, "..", "via", "gmmk_pro_isycat.json")
-json.dump(definition, open(out, "w"), indent=2, ensure_ascii=False)
+with open(out, "w", newline="\n") as fh:
+    json.dump(definition, fh, indent=2, ensure_ascii=False)
+    fh.write("\n")
 print("wrote", os.path.normpath(out))
