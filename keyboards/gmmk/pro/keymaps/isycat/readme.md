@@ -24,7 +24,7 @@ Then flash the `.bin` for your variant with QMK Toolbox (0.3 or newer for the WB
 ## What it does
 
 Same as the CTRL keymap: the navigation remaps (Ctrl+PgUp/PgDn, Ctrl/Alt+[Shift]+Left/Right,
-Ctrl+Alt+Left/Right), `AltGr SE` Swedish letters and AltGr + - em dash (Shift: en dash) via Windows Alt codes, the `PP_TD` Play/Next key,
+Ctrl+Alt+Left/Right), `AltGr SE` Swedish letters and AltGr + - em dash (Shift: en dash), AltGr + ? / ! for ¿ / ¡ via Windows Alt codes, the `PP_TD` Play/Next key,
 Tap/Hold keys TH 1-4, lighting zones, per-key paint and palette, all switchable from VIA.
 
 Differences from the CTRL version:

@@ -892,6 +892,16 @@
                 0,
                 61
               ]
+            },
+            {
+              "showIf": "{id_isycat_swe_enabled} == 1",
+              "label": "AltGr SE key + ? / ! = ¿ / ¡",
+              "type": "toggle",
+              "content": [
+                "id_isycat_swe_inv",
+                0,
+                62
+              ]
             }
           ]
         },
