@@ -21,6 +21,8 @@ last QMK release that still supports this board.
 | AltGr SE + a or [ | å (Shift: Å) |
 | AltGr SE + o or ; | ö (Shift: Ö) |
 | AltGr SE + e or ' | ä (Shift: Ä) |
+| AltGr SE + - | — em dash (Shift: – en dash) |
+| Fn + Esc | Bootloader (Fn + B held 0.5 s still works too) |
 
 The remaps never let Windows see a lone Alt press and release, so the menu bar doesn't pop up.
 Swedish letters are typed with Windows Alt codes (Alt + numpad 0229 and so on), so they work with a
