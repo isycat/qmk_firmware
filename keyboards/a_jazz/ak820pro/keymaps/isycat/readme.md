@@ -21,6 +21,7 @@ Same features as the CTRL keymap:
 | Ctrl + Alt + Left / Right | Ctrl + Shift + Tab / Ctrl + Tab |
 | Knob press (`PP_TD`), 1 tap / 2 taps | Play/Pause / Next track |
 | AltGr SE (Right Alt) + a or [ / o or ; / e or ' | å / ö / ä (Shift: capital) |
+| AltGr SE (Right Alt) + - | — em dash (Shift: – en dash) |
 | F1 outside game mode | Alt+F23 (set in VIA) |
 | Win key (`TH 1`) | hold: Win, tap: Alt+F23 |
 | Caps Lock | F24 (for AHK) |
