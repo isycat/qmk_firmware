@@ -16,7 +16,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     },
     [1] = {
         {   KC_TRNS,   CK_PPTD,     KC_NO,   KC_TRNS,   KC_TRNS,   KC_TRNS,   KC_TRNS,   KC_TRNS },
-        {   RM_SPDD,   KC_TRNS,   RM_PREV,   KC_TRNS,   RM_TOGG,   KC_HOME,   KC_TRNS,   KC_TRNS },
+        {   RM_SPDD,   KC_TRNS,   RM_PREV,   QK_BOOT,   RM_TOGG,   KC_HOME,   KC_TRNS,   KC_TRNS },
         {   RM_VALU,   KC_TRNS,   RM_VALD,   KC_TRNS,   KC_TRNS,   KC_TRNS,   KC_TRNS,   KC_TRNS },
         {   RM_SPDU,   KC_TRNS,   RM_NEXT,   KC_TRNS,   KC_TRNS,   KC_TRNS,   KC_TRNS,   KC_TRNS },
         {   RM_HUEU,   RM_SATU,   RM_HUED,   RM_SATD,   KC_TRNS,   KC_TRNS,   KC_TRNS,   KC_TRNS },

@@ -882,6 +882,16 @@
                 0,
                 12
               ]
+            },
+            {
+              "showIf": "{id_isycat_swe_enabled} == 1",
+              "label": "AltGr SE key + - = — (Shift: –)",
+              "type": "toggle",
+              "content": [
+                "id_isycat_swe_dash",
+                0,
+                61
+              ]
             }
           ]
         },
